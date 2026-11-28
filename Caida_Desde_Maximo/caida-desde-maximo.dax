@@ -1,0 +1,12 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], [Sales YoY %]).
+Mejor mes hasta la fecha =
+MAXX ( WINDOW ( 1, ABS, 0, REL, ROWS ), [Total Sales] )
+
+Bajo el mejor mes =
+DIVIDE ( [Total Sales] - [Mejor mes hasta la fecha], [Mejor mes hasta la fecha] )
+
+Color caída =
+IF ( [Bajo el mejor mes] <= -0.1, "#B91C1C", "#F87171" )
+

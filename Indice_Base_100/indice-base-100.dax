@@ -1,0 +1,6 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], [Sales YoY %]).
+Índice base 100 =
+DIVIDE ( [Total Sales], FIRST ( [Total Sales] ) ) * 100
+

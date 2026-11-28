@@ -1,0 +1,14 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], [Sales YoY %]).
+Cambio del crecimiento =
+VAR _antes = PREVIOUS ( [Sales YoY %] )
+RETURN
+    IF ( NOT ISBLANK ( _antes ), [Sales YoY %] - _antes )
+
+Color aceleración =
+IF (
+    ISBLANK ( [Cambio del crecimiento] ), "#94A3B8",
+    IF ( [Cambio del crecimiento] >= 0, "#1AAB40", "#D64554" )
+)
+

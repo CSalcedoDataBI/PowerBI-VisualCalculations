@@ -1,0 +1,13 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], [Sales YoY %]).
+Le falta para subir =
+VAR _arriba =
+    PREVIOUS ( [Total Sales], 1, ROWS, ORDERBY ( [Total Sales], DESC, [Brand], ASC ) )
+RETURN
+    IF ( NOT ISBLANK ( _arriba ), _arriba - [Total Sales] )
+
+-- Supporting table: rank of each brand
+Puesto =
+IF ( ISATLEVEL ( [Brand] ), RANK ( DENSE, ROWS, ORDERBY ( [Total Sales], DESC, [Brand], ASC ) ) )
+
