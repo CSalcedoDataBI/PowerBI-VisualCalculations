@@ -1,0 +1,1 @@
+{"tier":"free","waivers":[{"page":"*","rule":"T24","reason":"Gallery rule: visual calculations only, no new model measures; a visual calculation cannot bind the axis start/end, so the value axis keeps Power BI's ends (columns start at 0)."}]}
