@@ -34,7 +34,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, AVERAGEX(WINDOW(-6, REL, -1, REL, ROWS), [Gross Margin]))",
+                  "Expression": "IF (\n    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,\n    AVERAGEX (\n        WINDOW ( -6, REL, -1, REL, ROWS ),\n        [Gross Margin]\n    )\n)",
                   "Name": "6-month mean"
                 }
               },
@@ -46,7 +46,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([6-month mean]), [6-month mean] + [6-month std dev])",
+                  "Expression": "IF (\n    NOT ISBLANK ( [6-month mean] ),\n    [6-month mean] + [6-month std dev]\n)",
                   "Name": "Upper band"
                 }
               },
@@ -58,7 +58,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([6-month mean]), [6-month mean] - [6-month std dev])",
+                  "Expression": "IF (\n    NOT ISBLANK ( [6-month mean] ),\n    [6-month mean] - [6-month std dev]\n)",
                   "Name": "Lower band"
                 }
               },
@@ -70,7 +70,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([Upper band]) && [Gross Margin] > [Upper band], [Gross Margin])",
+                  "Expression": "IF (\n    NOT ISBLANK ( [Upper band] )\n        && [Gross Margin] > [Upper band],\n    [Gross Margin]\n)",
                   "Name": "Above"
                 }
               },
@@ -82,7 +82,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([Lower band]) && [Gross Margin] < [Lower band], [Gross Margin])",
+                  "Expression": "IF (\n    NOT ISBLANK ( [Lower band] )\n        && [Gross Margin] < [Lower band],\n    [Gross Margin]\n)",
                   "Name": "Below"
                 }
               },
@@ -118,7 +118,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, STDEVX.P(WINDOW(-6, REL, -1, REL, ROWS), [Gross Margin]))",
+                  "Expression": "IF (\n    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,\n    STDEVX.P (\n        WINDOW ( -6, REL, -1, REL, ROWS ),\n        [Gross Margin]\n    )\n)",
                   "Name": "6-month std dev"
                 }
               },
@@ -130,7 +130,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([6-month mean]), DIVIDE([Gross Margin] - [6-month mean], [6-month std dev]))",
+                  "Expression": "IF (\n    NOT ISBLANK ( [6-month mean] ),\n    DIVIDE (\n        [Gross Margin] - [6-month mean],\n        [6-month std dev]\n    )\n)",
                   "Name": "Gap vs mean (std devs)"
                 }
               },
@@ -167,6 +167,13 @@
       "subTitle": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Band = mean of the previous 6 months ± 1 standard deviation · green: above · red: below · starts in month 7'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -178,13 +185,6 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Band = mean of the previous 6 months ± 1 standard deviation · green: above · red: below · starts in month 7'"
                 }
               }
             }
@@ -243,183 +243,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "3D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "4D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metric.Gross Margin"
-          }
-        },
-        {
-          "properties": {
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "select1"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "select4"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "select5"
-          }
-        },
-        {
-          "properties": {
-            "strokeShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "select6"
-          }
-        },
-        {
-          "properties": {
-            "strokeShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "select7"
           }
         }
       ],
@@ -524,6 +347,183 @@
                       "Value": "'#D64554'"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "select7"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Metric.Gross Margin"
+          }
+        },
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "select1"
+          }
+        },
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "select4"
+          }
+        },
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "select5"
+          }
+        },
+        {
+          "properties": {
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
+                }
+              }
+            },
+            "strokeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "select6"
+          }
+        },
+        {
+          "properties": {
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
+                }
+              }
+            },
+            "strokeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
