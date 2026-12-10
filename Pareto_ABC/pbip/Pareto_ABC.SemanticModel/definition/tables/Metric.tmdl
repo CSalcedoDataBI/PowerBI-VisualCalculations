@@ -190,7 +190,7 @@ table Metric
 
 	/// Closing page of a delivered PBIP (html-studio gallery: thank-you).
 	measure 'HTML Thank You' =
-			VAR _head = "Galería de cálculos visuales" & IF ( "Caída desde el máximo" <> "", IF ( "Galería de cálculos visuales" <> "", " · " ) & "Caída desde el máximo" )
+			VAR _head = "Galería de cálculos visuales" & IF ( "Pareto 80/20" <> "", IF ( "Galería de cálculos visuales" <> "", " · " ) & "Pareto 80/20" )
 			VAR _stamp = _head & IF ( "1.0.0" <> "", IF ( _head <> "", " · " ) & "v1.0.0" )
 			RETURN
 			    "<div class=""ty""> "
@@ -212,6 +212,18 @@ table Metric
 			        & "<h1 class=""ty-headline"">Thanks for stopping by.</h1> "
 			        & "<div class=""ty-tagline"">Templates, articles and reproducible examples for Power BI.</div> "
 			        & "<div class=""ty-accent""></div> "
+			        & "<div class=""ty-pair""> "
+			        & "<a class=""ty-link"" href=""https://csalcedodatabi.com/recursos/calculos-visuales-ejemplos/pareto-abc/""> "
+			        & "<span class=""ty-glyph"">ES</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">Este visual en la web</span><span class=""ty-url"">Ficha en español</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<a class=""ty-link"" href=""https://csalcedodatabi.com/en/resources/visual-calculations-examples/pareto-abc/""> "
+			        & "<span class=""ty-glyph"">EN</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">This visual on the web</span><span class=""ty-url"">Card in English</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "</div> "
 			        & "<a class=""ty-link primary"" href=""https://csalcedodatabi.com/""> "
 			        & "<span class=""ty-glyph"">&#10022;</span> "
 			        & "<span class=""ty-text""><span class=""ty-label"">Consulting services</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://csalcedodatabi.com/", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
