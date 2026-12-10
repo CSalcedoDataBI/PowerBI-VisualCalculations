@@ -3,36 +3,16 @@
   "name": "banden",
   "position": {
     "x": 24,
-    "y": 240,
-    "z": 4000,
-    "height": 456,
-    "width": 816,
-    "tabOrder": 4000
+    "y": 120,
+    "z": 3000,
+    "height": 576,
+    "width": 1232,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimDate"
-                    }
-                  },
-                  "Property": "YearMonth"
-                }
-              },
-              "queryRef": "DimDate.YearMonth",
-              "nativeQueryRef": "YearMonth",
-              "displayName": "Month",
-              "active": true
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -112,6 +92,26 @@
             }
           ]
         },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "YearMonth"
+                }
+              },
+              "queryRef": "DimDate.YearMonth",
+              "nativeQueryRef": "YearMonth",
+              "displayName": "Month",
+              "active": true
+            }
+          ]
+        },
         "Tooltips": {
           "projections": [
             {
@@ -167,13 +167,6 @@
       "subTitle": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Band = mean of the previous 6 months ± 1 standard deviation · green: above · red: below · starts in month 7'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
@@ -185,6 +178,13 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Band = mean of the previous 6 months ± 1 standard deviation · green: above · red: below · starts in month 7'"
                 }
               }
             }
@@ -277,17 +277,17 @@
         },
         {
           "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
             "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -305,17 +305,17 @@
                 }
               }
             },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "strokeWidth": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -333,17 +333,17 @@
                 }
               }
             },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "strokeWidth": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -361,17 +361,17 @@
                 }
               }
             },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
             "strokeShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
                 }
               }
             },
@@ -396,17 +396,17 @@
                 }
               }
             },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
             "strokeShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
                 }
               }
             },

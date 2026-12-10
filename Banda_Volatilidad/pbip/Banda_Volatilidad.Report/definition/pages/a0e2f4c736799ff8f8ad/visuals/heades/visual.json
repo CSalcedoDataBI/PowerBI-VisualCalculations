@@ -6,7 +6,7 @@
     "y": 24,
     "z": 1000,
     "height": 80,
-    "width": 872,
+    "width": 968,
     "tabOrder": 1000
   },
   "visual": {
@@ -36,13 +36,6 @@
       "subTitle": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'WINDOW(-6, REL, -1, REL, ROWS) toma los 6 meses anteriores: su media ± su desviación es el rango normal.'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
@@ -54,6 +47,13 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'WINDOW(-6, REL, -1, REL, ROWS) toma los 6 meses anteriores: su media ± su desviación es el rango normal.'"
                 }
               }
             }
