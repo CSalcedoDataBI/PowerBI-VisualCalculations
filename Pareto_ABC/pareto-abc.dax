@@ -1,0 +1,47 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], DimProduct[SubCategoryName]).
+
+-- ===== Español (página «Pareto 80/20») =====
+% del total =
+DIVIDE ( [Total Sales], COLLAPSEALL ( [Total Sales], ROWS ) )
+
+% acumulado =
+DIVIDE (
+    RUNNINGSUM ( [Total Sales], ROWS, ORDERBY ( [Total Sales], DESC, [SubCategoryName], ASC ) ),
+    COLLAPSEALL ( [Total Sales], ROWS )
+)
+
+Corte 80 % =
+IF ( NOT ISBLANK ( [Total Sales] ), 0.8 )
+
+Clase =
+IF (
+    [% acumulado] - [% del total] < 0.8, "A",
+    IF ( [% acumulado] - [% del total] < 0.95, "B", "C" )
+)
+
+Color clase =
+SWITCH ( [Clase], "A", "#118DFF", "B", "#8CC4FF", "#C8C6C4" )
+
+-- ===== English (page "Pareto 80/20 (EN)") =====
+% of total =
+DIVIDE ( [Total Sales], COLLAPSEALL ( [Total Sales], ROWS ) )
+
+Cumulative % =
+DIVIDE (
+    RUNNINGSUM ( [Total Sales], ROWS, ORDERBY ( [Total Sales], DESC, [SubCategoryName], ASC ) ),
+    COLLAPSEALL ( [Total Sales], ROWS )
+)
+
+80% cut-off =
+IF ( NOT ISBLANK ( [Total Sales] ), 0.8 )
+
+Class =
+IF (
+    [Cumulative %] - [% of total] < 0.8, "A",
+    IF ( [Cumulative %] - [% of total] < 0.95, "B", "C" )
+)
+
+Class color =
+SWITCH ( [Class], "A", "#118DFF", "B", "#8CC4FF", "#C8C6C4" )

@@ -32,6 +32,7 @@ Haz clic en una imagen para abrir su carpeta: README, cálculos visuales y PBIP.
 <table>
 <tr><td align="center" width="50%"><a href="Indice_Base_100/"><img src="Indice_Base_100/card.png" width="100%" alt="Índice base 100"></a><br><b><a href="Indice_Base_100/">Índice base 100</a></b></td><td align="center" width="50%"><a href="Caida_Desde_Maximo/"><img src="Caida_Desde_Maximo/card.png" width="100%" alt="Caída desde el máximo"></a><br><b><a href="Caida_Desde_Maximo/">Caída desde el máximo</a></b></td></tr>
 <tr><td align="center" width="50%"><a href="Escalera_Puestos/"><img src="Escalera_Puestos/card.png" width="100%" alt="Escalera de puestos"></a><br><b><a href="Escalera_Puestos/">Escalera de puestos</a></b></td><td align="center" width="50%"><a href="Aceleracion_Crecimiento/"><img src="Aceleracion_Crecimiento/card.png" width="100%" alt="Aceleración del crecimiento"></a><br><b><a href="Aceleracion_Crecimiento/">Aceleración del crecimiento</a></b></td></tr>
+<tr><td align="center" width="50%"><a href="Pareto_ABC/"><img src="Pareto_ABC/card.png" width="100%" alt="Pareto 80/20 con clases A, B y C"></a><br><b><a href="Pareto_ABC/">Pareto 80/20 con clases A, B y C</a></b></td><td align="center" width="50%"><a href="Banda_Volatilidad/"><img src="Banda_Volatilidad/card.png" width="100%" alt="Banda de volatilidad"></a><br><b><a href="Banda_Volatilidad/">Banda de volatilidad</a></b></td></tr>
 </table>
 
 ## Licencia
