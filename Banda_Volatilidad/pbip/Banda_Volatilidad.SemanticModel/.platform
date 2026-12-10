@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Contoso-Retail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "386b146c-57ed-4c69-9e4b-a3e08f1c40e7"
+  }
+}

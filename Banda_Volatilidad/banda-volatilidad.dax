@@ -1,0 +1,59 @@
+-- Visual calculations for Power BI (not model measures).
+-- In the visual: select it > New visual calculation > paste each expression with its name.
+-- They only see the fields placed in the visual; uses the Contoso-Retail master ([Total Sales], DimDate[YearMonth]).
+
+-- ===== Español (página «Banda de volatilidad») =====
+Media 6 meses =
+IF (
+    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,
+    AVERAGEX ( WINDOW ( -6, REL, -1, REL, ROWS ), [Total Sales] )
+)
+
+Desviación 6 meses =
+IF (
+    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,
+    STDEVX.P ( WINDOW ( -6, REL, -1, REL, ROWS ), [Total Sales] )
+)
+
+Distancia a la media (desv.) =
+IF ( NOT ISBLANK ( [Media 6 meses] ), DIVIDE ( [Total Sales] - [Media 6 meses], [Desviación 6 meses] ) )
+
+Banda superior =
+IF ( NOT ISBLANK ( [Media 6 meses] ), [Media 6 meses] + [Desviación 6 meses] )
+
+Banda inferior =
+IF ( NOT ISBLANK ( [Media 6 meses] ), [Media 6 meses] - [Desviación 6 meses] )
+
+Por encima =
+IF ( NOT ISBLANK ( [Banda superior] ) && [Total Sales] > [Banda superior], [Total Sales] )
+
+Por debajo =
+IF ( NOT ISBLANK ( [Banda inferior] ) && [Total Sales] < [Banda inferior], [Total Sales] )
+
+-- ===== English (page "Volatility band (EN)") =====
+6-month mean =
+IF (
+    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,
+    AVERAGEX ( WINDOW ( -6, REL, -1, REL, ROWS ), [Total Sales] )
+)
+
+6-month std dev =
+IF (
+    COUNTROWS ( WINDOW ( -6, REL, -1, REL, ROWS ) ) = 6,
+    STDEVX.P ( WINDOW ( -6, REL, -1, REL, ROWS ), [Total Sales] )
+)
+
+Gap vs mean (std devs) =
+IF ( NOT ISBLANK ( [6-month mean] ), DIVIDE ( [Total Sales] - [6-month mean], [6-month std dev] ) )
+
+Upper band =
+IF ( NOT ISBLANK ( [6-month mean] ), [6-month mean] + [6-month std dev] )
+
+Lower band =
+IF ( NOT ISBLANK ( [6-month mean] ), [6-month mean] - [6-month std dev] )
+
+Above =
+IF ( NOT ISBLANK ( [Upper band] ) && [Total Sales] > [Upper band], [Total Sales] )
+
+Below =
+IF ( NOT ISBLANK ( [Lower band] ) && [Total Sales] < [Lower band], [Total Sales] )

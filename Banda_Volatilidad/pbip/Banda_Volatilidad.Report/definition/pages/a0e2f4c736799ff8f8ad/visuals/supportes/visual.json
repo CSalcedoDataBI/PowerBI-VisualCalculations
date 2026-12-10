@@ -1,0 +1,283 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "supportes",
+  "position": {
+    "x": 856,
+    "y": 240,
+    "z": 5000,
+    "height": 456,
+    "width": 400,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "YearMonth"
+                }
+              },
+              "queryRef": "DimDate.YearMonth",
+              "nativeQueryRef": "YearMonth",
+              "displayName": "Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "Metric.Total Sales",
+              "nativeQueryRef": "Total Sales",
+              "displayName": "Ventas del mes"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, AVERAGEX(WINDOW(-6, REL, -1, REL, ROWS), [Total Sales]))",
+                  "Name": "Media 6 meses"
+                }
+              },
+              "queryRef": "select1",
+              "nativeQueryRef": "Media 6 meses",
+              "format": "\\$#,0"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, STDEVX.P(WINDOW(-6, REL, -1, REL, ROWS), [Total Sales]))",
+                  "Name": "Desviación 6 meses"
+                }
+              },
+              "queryRef": "select2",
+              "nativeQueryRef": "Desviación 6 meses",
+              "hidden": true
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(NOT ISBLANK([Media 6 meses]), [Media 6 meses] + [Desviación 6 meses])",
+                  "Name": "Banda superior"
+                }
+              },
+              "queryRef": "select3",
+              "nativeQueryRef": "Banda superior",
+              "hidden": true
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(NOT ISBLANK([Media 6 meses]), [Media 6 meses] - [Desviación 6 meses])",
+                  "Name": "Banda inferior"
+                }
+              },
+              "queryRef": "select4",
+              "nativeQueryRef": "Banda inferior",
+              "hidden": true
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(NOT ISBLANK([Banda superior]) && [Total Sales] > [Banda superior], [Total Sales])",
+                  "Name": "Por encima"
+                }
+              },
+              "queryRef": "select5",
+              "nativeQueryRef": "Por encima",
+              "hidden": true
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(NOT ISBLANK([Banda inferior]) && [Total Sales] < [Banda inferior], [Total Sales])",
+                  "Name": "Por debajo"
+                }
+              },
+              "queryRef": "select6",
+              "nativeQueryRef": "Por debajo",
+              "hidden": true
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "IF(NOT ISBLANK([Por encima]), \"Por encima\", IF(NOT ISBLANK([Por debajo]), \"Por debajo\", IF(NOT ISBLANK([Media 6 meses]), \"Dentro\")))",
+                  "Name": "Estado",
+                  "DataType": "Text"
+                }
+              },
+              "queryRef": "select7",
+              "nativeQueryRef": "Estado"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "SWITCH([Estado], \"Por encima\", \"#CDEFD6\", \"Por debajo\", \"#F8D3D7\", \"#FFFFFF\")",
+                  "Name": "Color estado",
+                  "DataType": "Text"
+                }
+              },
+              "queryRef": "select8",
+              "nativeQueryRef": "Color estado",
+              "hidden": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "YearMonth"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cada mes frente a su banda'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Verde: por encima · rojo: por debajo de la banda'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "SelectRef": {
+                      "ExpressionName": "select8"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "select7"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
