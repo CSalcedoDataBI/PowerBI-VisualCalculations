@@ -23,18 +23,18 @@
                       "Entity": "Metric"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "Gross Margin"
                 }
               },
-              "queryRef": "Metric.Total Sales",
-              "nativeQueryRef": "Total Sales",
-              "displayName": "Monthly sales"
+              "queryRef": "Metric.Gross Margin",
+              "nativeQueryRef": "Gross Margin",
+              "displayName": "Monthly gross margin"
             },
             {
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, AVERAGEX(WINDOW(-6, REL, -1, REL, ROWS), [Total Sales]))",
+                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, AVERAGEX(WINDOW(-6, REL, -1, REL, ROWS), [Gross Margin]))",
                   "Name": "6-month mean"
                 }
               },
@@ -70,7 +70,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([Upper band]) && [Total Sales] > [Upper band], [Total Sales])",
+                  "Expression": "IF(NOT ISBLANK([Upper band]) && [Gross Margin] > [Upper band], [Gross Margin])",
                   "Name": "Above"
                 }
               },
@@ -82,7 +82,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([Lower band]) && [Total Sales] < [Lower band], [Total Sales])",
+                  "Expression": "IF(NOT ISBLANK([Lower band]) && [Gross Margin] < [Lower band], [Gross Margin])",
                   "Name": "Below"
                 }
               },
@@ -118,7 +118,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, STDEVX.P(WINDOW(-6, REL, -1, REL, ROWS), [Total Sales]))",
+                  "Expression": "IF(COUNTROWS(WINDOW(-6, REL, -1, REL, ROWS)) = 6, STDEVX.P(WINDOW(-6, REL, -1, REL, ROWS), [Gross Margin]))",
                   "Name": "6-month std dev"
                 }
               },
@@ -130,7 +130,7 @@
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "IF(NOT ISBLANK([6-month mean]), DIVIDE([Total Sales] - [6-month mean], [6-month std dev]))",
+                  "Expression": "IF(NOT ISBLANK([6-month mean]), DIVIDE([Gross Margin] - [6-month mean], [6-month std dev]))",
                   "Name": "Gap vs mean (std devs)"
                 }
               },
@@ -229,17 +229,17 @@
       "legend": [
         {
           "properties": {
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -249,17 +249,17 @@
       "lineStyles": [
         {
           "properties": {
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "strokeWidth": {
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -272,7 +272,7 @@
             }
           },
           "selector": {
-            "metadata": "Metric.Total Sales"
+            "metadata": "Metric.Gross Margin"
           }
         },
         {
@@ -298,17 +298,17 @@
         },
         {
           "properties": {
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
             "strokeWidth": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -326,17 +326,17 @@
         },
         {
           "properties": {
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
             "strokeWidth": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
                 }
               }
             },
@@ -354,17 +354,17 @@
         },
         {
           "properties": {
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "strokeShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -389,17 +389,17 @@
         },
         {
           "properties": {
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "strokeShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -439,7 +439,7 @@
             }
           },
           "selector": {
-            "metadata": "Metric.Total Sales"
+            "metadata": "Metric.Gross Margin"
           }
         },
         {
