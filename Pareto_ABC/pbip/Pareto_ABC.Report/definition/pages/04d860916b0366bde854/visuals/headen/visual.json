@@ -39,7 +39,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'RUNNINGSUM (ordered by sales) accumulates largest to smallest; COLLAPSEALL gives the total for the %.'"
+                  "Value": "'RUNNINGSUM (sorted by sales) accumulates from largest to smallest; COLLAPSEALL gives the total for the %.'"
                 }
               }
             },

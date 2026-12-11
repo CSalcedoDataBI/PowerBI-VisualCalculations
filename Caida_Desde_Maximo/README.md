@@ -10,7 +10,7 @@ Ficha, vista previa y cálculos para copiar: <https://csalcedodatabi.com/recurso
 
 ## Abre y pinta
 
-El informe usa **Contoso-Retail** (2023–2024), el modelo maestro de la galería, con los datos de [SampleDataSets](https://github.com/CSalcedoDataBI/SampleDataSets) (MIT) leídos por internet. Descomprimes, abres `pbip/Caida_Desde_Maximo.pbip` en Power BI Desktop, pulsas **Actualizar** la primera vez y el tablero está en la página **«Caída desde el máximo»**: cabecera, segmentador, tarjetas, el visual con su cálculo visual y un visual de apoyo.
+El informe usa **Contoso-Retail** (2023–2024), el modelo maestro de la galería, con los datos de [SampleDataSets](https://github.com/CSalcedoDataBI/SampleDataSets) (MIT) leídos por internet. Descomprimes, abres `pbip/Caida_Desde_Maximo.pbip` en Power BI Desktop, pulsas **Actualizar** la primera vez y el tablero está en la página **«Caída desde el máximo»** (en español) y **«Drop from the peak (EN)»** (en inglés): cabecera, segmentador, tarjetas, el visual con su cálculo visual y un visual de apoyo.
 
 ```
 Caida_Desde_Maximo/

@@ -168,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Blue: class A (80% of sales) · light blue: B (up to 95%) · grey: C · unfiltered, A is 10 of 14'"
+                  "Value": "'Blue: class A (80% of sales) · light blue: B (up to 95%) · grey: C · unfiltered, 10 of 14 are A'"
                 }
               }
             },
