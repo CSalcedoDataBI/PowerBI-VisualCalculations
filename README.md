@@ -35,6 +35,8 @@ Haz clic en una imagen para abrir su carpeta: README, cálculos visuales y PBIP.
 <tr><td align="center" width="50%"><a href="Pareto_ABC/"><img src="Pareto_ABC/card.png" width="100%" alt="Pareto 80/20 con clases A, B y C"></a><br><b><a href="Pareto_ABC/">Pareto 80/20 con clases A, B y C</a></b></td><td align="center" width="50%"><a href="Banda_Volatilidad/"><img src="Banda_Volatilidad/card.png" width="100%" alt="Banda de volatilidad"></a><br><b><a href="Banda_Volatilidad/">Banda de volatilidad</a></b></td></tr>
 </table>
 
+**Did this help you?** Tell me what worked and what did not: [open an issue](https://github.com/CSalcedoDataBI/PowerBI-VisualCalculations/issues/new/choose). Spanish is welcome too.
+
 ## Licencia
 
 MIT. Úsalo, cámbialo y compártelo; se agradece la mención.
